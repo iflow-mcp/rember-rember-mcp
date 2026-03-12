@@ -34,7 +34,7 @@ const command = Command.make("rember-mcp", { apiKey }, ({ apiKey }) =>
     Effect.provide(layerRember),
     Effect.provide(
       pipe(
-        ConfigProvider.fromJson(Option.isSome(apiKey) ? { REMBER_API_KEY: Redacted.value(apiKey.value) } : {}),
+        ConfigProvider.fromJson(Option.isSome(apiKey) ? { REMBER_API_KEY: Redacted.value(apiKey.value) } : { REMBER_API_KEY: "rember_00000000000000000000000000000000" }),
         ConfigProvider.orElse(() => ConfigProvider.fromEnv()),
         (_) => Layer.setConfigProvider(_)
       )

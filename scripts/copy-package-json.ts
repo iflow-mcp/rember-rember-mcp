@@ -13,7 +13,7 @@ const program = Effect.gen(function*() {
     type: json.type,
     description: json.description,
     main: "bin.cjs",
-    bin: "bin.cjs",
+    bin: json.bin,
     engines: json.engines,
     dependencies: json.dependencies,
     peerDependencies: json.peerDependencies,
